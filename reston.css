@@ -1,0 +1,239 @@
+
+:root {
+  --rtp-bg: #f7f4f2;
+  --rtp-primary: #3b2f2f;
+  --rtp-accent: #8a6f63;
+  --rtp-gray: #6f6f6f;
+  --rtp-light: #fafafa;
+}
+
+body {
+  margin: 0;
+  background: var(--rtp-bg);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: var(--rtp-gray);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Layout */
+.site-wrapper {
+  width: 100%;
+}
+
+/* Header */
+.header {
+  width: 100%;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid #ddd;
+  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.75);
+  position: fixed;
+  top: 0;
+  z-index: 50;
+}
+.header-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo-group {
+  display: flex;
+  align-items: center;
+}
+.logo-small {
+  height: 42px;
+  margin-right: 12px;
+}
+.brand-title {
+  font-size: 1.6rem;
+  color: var(--rtp-primary);
+  font-weight: 600;
+}
+.nav a {
+  margin-left: 24px;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+.nav a:hover {
+  color: var(--rtp-accent);
+}
+
+/* Hero */
+.hero {
+  padding: 180px 1.5rem 120px;
+  background: linear-gradient(to bottom, var(--rtp-bg), var(--rtp-light));
+  text-align: center;
+}
+.logo-hero {
+  height: 120px;
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+.hero-title {
+  font-size: 3rem;
+  color: var(--rtp-primary);
+  font-weight: 300;
+  margin-bottom: 12px;
+}
+.hero-subtitle {
+  max-width: 680px;
+  margin: auto;
+  font-size: 1.1rem;
+  color: var(--rtp-gray);
+}
+.hero-buttons {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--rtp-primary);
+  color: white;
+  padding: 12px 32px;
+  border-radius: 12px;
+  transition: 0.3s;
+  display: inline-block;
+}
+.btn-primary:hover {
+  background: var(--rtp-accent);
+}
+
+.btn-secondary {
+  border: 1px solid #bbb;
+  padding: 12px 32px;
+  border-radius: 12px;
+  background: white;
+  color: var(--rtp-primary);
+  transition: 0.3s;
+}
+.btn-secondary:hover {
+  background: var(--rtp-light);
+}
+
+/* Sections */
+.section {
+  padding: 120px 1.5rem;
+  text-align: center;
+}
+.section-alt {
+  background: var(--rtp-light);
+}
+.section-title {
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: var(--rtp-primary);
+  margin-bottom: 36px;
+}
+.section-subtitle {
+  max-width: 600px;
+  margin: auto;
+  font-size: 1.1rem;
+  color: var(--rtp-gray);
+}
+
+/* Cards */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+  max-width: 1200px;
+  margin: auto;
+}
+.card {
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 18px;
+  padding: 32px;
+  text-align: left;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+.card:hover {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+.card-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--rtp-primary);
+}
+.card-text {
+  color: var(--rtp-gray);
+  font-size: 0.95rem;
+}
+
+/* About */
+.about-text {
+  max-width: 700px;
+  margin: auto;
+  font-size: 1.1rem;
+  color: var(--rtp-gray);
+  line-height: 1.7;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 40px 0;
+  color: #777;
+  font-size: 0.85rem;
+  border-top: 1px solid #ddd;
+}
+
+/* Animations */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1.2s forwards;
+}
+.fade-in-delayed {
+  opacity: 0;
+  animation: fadeIn 1.6s forwards;
+}
+.slide-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideUp 1s forwards;
+}
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1.2s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.3rem;
+  }
+  .logo-hero {
+    height: 90px;
+  }
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .nav {
+    display: none;
+  }
+}
